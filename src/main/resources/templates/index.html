@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>系统仪表盘</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* 简单的自定义样式 */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .icon-box {
+            font-size: 2rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-box-seam"></i> 用户管理系统
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="/">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="/users">用户管理</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">关于</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold text-primary">欢迎回来!</h1>
+            <p class="col-md-8 fs-4 text-muted">这是一个基于 Spring Boot 3 构建的轻量级用户管理系统。你可以快速地管理用户信息，体验 CRUD 的全流程。</p>
+            <div class="mt-4">
+                <a href="/users" class="btn btn-primary btn-lg px-4 gap-3">
+                    <i class="bi bi-people-fill"></i> 开始管理用户
+                </a>
+                <a href="https://github.com/spring-projects/spring-boot" target="_blank" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="bi bi-github"></i> 查看源码
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-md-stretch">
+
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 bg-white border rounded-3 card-hover">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 text-muted">注册用户</h2>
+                    <i class="bi bi-person-lines-fill text-primary icon-box"></i>
+                </div>
+                <h1 class="display-4 fw-bold" th:text="${userCount}">0</h1>
+                <p class="text-success small"><i class="bi bi-arrow-up"></i> 数据实时更新</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 bg-white border rounded-3 card-hover">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 text-muted">系统状态</h2>
+                    <i class="bi bi-hdd-network text-success icon-box"></i>
+                </div>
+                <h3 class="fw-bold text-success">运行中</h3>
+                <p class="text-muted small mt-2">数据库: H2 In-Memory</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="h-100 p-4 text-white bg-dark rounded-3 card-hover">
+                <h2 class="h4">快速添加</h2>
+                <p>需要立即注册新成员？点击下方按钮快速进入录入页面。</p>
+                <a href="/users/new" class="btn btn-outline-light" type="button">
+                    <i class="bi bi-plus-circle"></i> 新增用户
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pt-3 mt-4 text-muted border-top text-center pb-4">
+        &copy; 2024 User Management System · <a href="/about">关于项目</a>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
